@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Dexapp</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- ================= ОНБОРДИНГ ================= -->
+  <section id="onboarding" class="onboarding hidden">
+    <div class="onboarding-container">
+      <div class="onboarding-dots" id="onboarding-dots"></div>
+
+      <div class="onboarding-step active" data-step="0">
+        <div class="brand-badge">DEXAPP 2.0</div>
+        <h1 class="onboarding-title" data-i18n="ob_1_title">
+          Привет! Это Dexapp — операционная система твоей дисциплины с результатом за 7 дней.
+        </h1>
+        <p class="onboarding-sub" data-i18n="ob_1_sub">
+          Время, здоровье, финансы, глубокая аналитика и личный ИИ-коуч в одном пространстве.
+        </p>
+        <button class="btn btn-primary btn-full" onclick="nextOnboardingStep()" data-i18n="continue">Продолжить</button>
+      </div>
+
+      <div class="onboarding-step" data-step="1">
+        <div class="phone-mockup">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="mockup-header" data-i18n="mockup_cal_header">Таймлайн · План vs Факт</div>
+            <div class="mockup-card done"><span data-i18n="mockup_cal_1">09:00 Deep Work · 1ч 45м</span></div>
+            <div class="mockup-card done"><span data-i18n="mockup_cal_2">12:00 Тренировка · 55м</span></div>
+            <div class="mockup-progress"><div style="width: 82%"></div></div>
+            <div class="mockup-card"><span data-i18n="mockup_cal_3">Таймер задачи: 00:42:18</span></div>
+          </div>
+        </div>
+        <h2 class="onboarding-title" data-i18n="ob_2_title">Управляй временем и хронометражем</h2>
+        <p class="onboarding-sub" data-i18n="ob_2_sub">Таймлайн дня, трекер фокуса и отчёт «куда ушла неделя».</p>
+        <button class="btn btn-primary btn-full" onclick="nextOnboardingStep()" data-i18n="continue">Продолжить</button>
+      </div>
+
+      <div class="onboarding-step" data-step="2">
+        <div class="phone-mockup">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="mockup-header" data-i18n="mockup_health_header">Здоровье · PPL Сплит</div>
+            <div class="mockup-card done"><span data-i18n="mockup_health_1">Жим лёжа · PR 95 кг · RPE 8</span></div>
+            <div class="mockup-card done"><span data-i18n="mockup_health_2">Вода: 1 900 / 2 400 мл</span></div>
+            <div class="mockup-card"><span data-i18n="mockup_health_3">Сон: 7.8 ч · Качество 5/5</span></div>
+          </div>
+        </div>
+        <h2 class="onboarding-title" data-i18n="ob_3_title">Зал, вода, сон и прогресс тела</h2>
+        <p class="onboarding-sub" data-i18n="ob_3_sub">Сплиты, рекорды весов, таймер отдыха, фазы сна и водный баланс.</p>
+        <button class="btn btn-primary btn-full" onclick="nextOnboardingStep()" data-i18n="continue">Продолжить</button>
+      </div>
+
+      <div class="onboarding-step" data-step="3">
+        <div class="phone-mockup">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="mockup-header" data-i18n="mockup_fin_header">Финансы · Баланс</div>
+            <div class="mockup-big-num">+142 500 ₽</div>
+            <div class="mockup-card done"><span data-i18n="mockup_fin_1">Подушка: 68% цели</span></div>
+            <div class="mockup-card"><span data-i18n="mockup_fin_2">Подписки и счета под контролем</span></div>
+          </div>
+        </div>
+        <h2 class="onboarding-title" data-i18n="ob_4_title">Осознанный контроль финансов</h2>
+        <p class="onboarding-sub" data-i18n="ob_4_sub">Ввод в 2 касания, счета, регулярные платежи, цели-копилки и аналитика.</p>
+        <button class="btn btn-primary btn-full" onclick="nextOnboardingStep()" data-i18n="continue">Продолжить</button>
+      </div>
+
+      <div class="onboarding-step" data-step="4">
+        <div class="phone-mockup">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="mockup-header" data-i18n="mockup_ai_header">Обзор и AI Коуч</div>
+            <div class="mockup-card done"><span data-i18n="mockup_ai_1">Сон &gt; 7.5ч → +24% к фокусу</span></div>
+            <div class="mockup-card"><span data-i18n="mockup_ai_2">Ретроспектива недели готова</span></div>
+            <div class="mockup-card"><span data-i18n="mockup_ai_3">AI: «Пора выпить 250 мл воды»</span></div>
+          </div>
+        </div>
+        <h2 class="onboarding-title" data-i18n="ob_5_title">Корреляции, ретроспектива и ИИ-коуч</h2>
+        <p class="onboarding-sub" data-i18n="ob_5_sub">Связи между сном, спортом и тратами плюс мягкие подсказки.</p>
+        <button class="btn btn-primary btn-full" onclick="nextOnboardingStep()" data-i18n="continue">Продолжить</button>
+      </div>
+
+      <div class="onboarding-step" data-step="5">
+        <div class="brand-logo-large">Dexapp</div>
+        <p class="onboarding-sub" data-i18n="ob_6_sub">Как к тебе обращаться?</p>
+        <form id="onboarding-form" class="onboarding-form">
+          <input type="text" id="onboarding-name-input" class="input" placeholder="Введите своё имя" data-i18n-placeholder="enter_name" required autocomplete="off" />
+          <button type="submit" class="btn btn-primary btn-full" data-i18n="continue">Продолжить</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ПРИЛОЖЕНИЕ ================= -->
+  <div id="app" class="app hidden">
+    <div class="app-shell">
+      <main class="main-content">
+
+        <!-- ВКЛАДКА 1: КАЛЕНДАРЬ -->
+        <section id="tab-calendar" class="tab-view active">
+          <header class="page-header">
+            <div>
+              <p class="date-label" id="current-date-label"></p>
+              <h1 class="page-title"><span data-i18n="hello">Привет</span>, <span id="user-name-display">Пользователь</span></h1>
+            </div>
+          </header>
+
+          <div class="sub-tabs" id="calendar-subtabs">
+            <button class="sub-tab active" data-sub="timeline" onclick="switchSubTab('calendar', 'timeline')" data-i18n="cal_timeline">Таймлайн</button>
+            <button class="sub-tab" data-sub="timer" onclick="switchSubTab('calendar', 'timer')" data-i18n="cal_timer">Хронометраж</button>
+            <button class="sub-tab" data-sub="report" onclick="switchSubTab('calendar', 'report')" data-i18n="cal_report">Неделя</button>
+          </div>
+
+          <div id="calendar-sub-timeline" class="sub-view active">
+            <div class="section-header">
+              <h2 class="section-title" data-i18n="day_blocks">Блоки и задачи дня</h2>
+              <button class="btn btn-sm btn-primary" onclick="openModal('modal-cal-block')" data-i18n="add_block_btn">+ Блок</button>
+            </div>
+            <div id="cal-timeline-list" class="list-container"></div>
+          </div>
+
+          <div id="calendar-sub-timer" class="sub-view">
+            <div class="card timer-hero-card">
+              <span class="brand-badge">FOCUS</span>
+              <div class="timer-digits" id="chronometer-display">00:00:00</div>
+              <input type="text" id="chronometer-task-input" class="input" placeholder="Над чем работаешь сейчас?" data-i18n-placeholder="focus_placeholder" />
+              <div class="two-cols" style="width:100%; margin-top:8px;">
+                <select id="chronometer-category-select" class="input">
+                  <option value="work" data-i18n="cat_work">Работа / Проект</option>
+                  <option value="study" data-i18n="cat_study">Обучение</option>
+                  <option value="sport" data-i18n="cat_sport">Спорт</option>
+                  <option value="personal" data-i18n="cat_personal">Личное</option>
+                </select>
+                <button class="btn btn-primary" id="chronometer-toggle-btn" onclick="toggleChronometer()" data-i18n="start_btn">Старт</button>
+              </div>
+            </div>
+            <div class="section-header" style="margin-top:16px;">
+              <h3 class="section-title" data-i18n="focus_sessions_title">Сессии фокуса</h3>
+            </div>
+            <div id="chronometer-sessions-list" class="list-container"></div>
+          </div>
+
+          <div id="calendar-sub-report" class="sub-view">
+            <div class="card">
+              <h3 class="card-title" style="margin-bottom:10px;" data-i18n="week_where_went">Куда ушла неделя (часы)</h3>
+              <div id="calendar-week-chart" class="chart-scroll"></div>
+            </div>
+            <div class="card">
+              <h3 class="card-title" style="margin-bottom:12px;" data-i18n="plan_vs_fact">План vs Факт</h3>
+              <div id="plan-vs-fact-list" class="list-container"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ВКЛАДКА 2: ЗДОРОВЬЕ -->
+        <section id="tab-health" class="tab-view">
+          <header class="page-header">
+            <h1 class="page-title" data-i18n="nav_health">Здоровье</h1>
+          </header>
+
+          <div class="sub-tabs" id="health-subtabs">
+            <button class="sub-tab active" data-sub="gym" onclick="switchSubTab('health', 'gym')" data-i18n="sub_gym">Зал</button>
+            <button class="sub-tab" data-sub="water" onclick="switchSubTab('health', 'water')" data-i18n="sub_water">Вода</button>
+            <button class="sub-tab" data-sub="sleep" onclick="switchSubTab('health', 'sleep')" data-i18n="sub_sleep">Сон</button>
+            <button class="sub-tab" data-sub="body" onclick="switchSubTab('health', 'body')" data-i18n="sub_body">Тело</button>
+          </div>
+
+          <div id="health-sub-gym" class="sub-view active">
+            <div class="summary-grid">
+              <div class="summary-card">
+                <div class="summary-label" data-i18n="streak_label">Streak</div>
+                <div class="summary-value" id="gym-streak-val">0 d</div>
+              </div>
+              <div class="summary-card">
+                <div class="summary-label" data-i18n="tonnage_week">Тоннаж (нед.)</div>
+                <div class="summary-value" id="gym-tonnage-val">0 kg</div>
+              </div>
+              <div class="summary-card">
+                <div class="summary-label" data-i18n="time_week">Время (нед.)</div>
+                <div class="summary-value" id="gym-minutes-val">0 m</div>
+              </div>
+            </div>
+
+            <div class="card row-between">
+              <div>
+                <span class="muted-text small" data-i18n="rest_timer_label">Таймер отдыха</span>
+                <div class="stat-hero" id="rest-timer-display">01:30</div>
+              </div>
+              <div class="item-actions">
+                <button class="btn btn-sm btn-secondary" onclick="setRestPreset(60)">60s</button>
+                <button class="btn btn-sm btn-secondary" onclick="setRestPreset(90)">90s</button>
+                <button class="btn btn-sm btn-primary" id="rest-timer-btn" onclick="toggleRestTimer()" data-i18n="start_btn">Старт</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="section-header compact">
+                <h3 class="card-title" data-i18n="split_program_title">Программа / Сплит</h3>
+                <button class="btn btn-sm btn-secondary" onclick="openModal('modal-split')" data-i18n="templates_btn">Шаблоны</button>
+              </div>
+              <p class="muted-text small" id="active-split-label"></p>
+            </div>
+
+            <div class="section-header">
+              <h2 class="section-title" data-i18n="active_workout_title">Активная тренировка</h2>
+              <button class="btn btn-sm btn-primary" onclick="openModal('modal-gym-ex')" data-i18n="add_ex_btn">+ Упражнение</button>
+            </div>
+            <div id="gym-workout-list" class="list-container"></div>
+
+            <div class="card" style="margin-top:16px;">
+              <h3 class="card-title" style="margin-bottom:8px;" data-i18n="gym_progress_title">Прогресс тоннажа и рекорды (PR)</h3>
+              <div id="gym-progress-chart" class="chart-scroll"></div>
+              <div id="gym-pr-list" class="list-container" style="margin-top:10px;"></div>
+            </div>
+          </div>
+
+          <div id="health-sub-water" class="sub-view">
+            <div class="card row-between">
+              <div>
+                <span class="muted-text" data-i18n="your_norm">Ваша норма:</span>
+                <div class="stat-hero"><span id="water-norm-value">2100</span> <small>ml</small></div>
+              </div>
+              <button class="btn btn-secondary" onclick="openModal('modal-water-norm')" data-i18n="calc_btn">Рассчитать</button>
+            </div>
+
+            <div class="quick-actions-grid">
+              <button class="quick-btn" onclick="addWaterEntry(100)">+100 ml</button>
+              <button class="quick-btn" onclick="addWaterEntry(250)">+250 ml</button>
+              <button class="quick-btn" onclick="addWaterEntry(500)">+500 ml</button>
+            </div>
+
+            <div class="card">
+              <div class="progress-header">
+                <span class="muted-text" data-i18n="drunk_today">Выпито за сегодня</span>
+                <span class="strong-text"><span id="water-today-value">0</span> / <span id="water-today-norm">2100</span> ml</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" id="water-progress-bar" style="width:0%"></div></div>
+              <p class="hint-text" id="water-pace-hint"></p>
+            </div>
+
+            <div class="card">
+              <h3 class="card-title" style="margin-bottom:10px;" data-i18n="last_7_days">За последние 7 дней</h3>
+              <div id="water-chart" class="chart-scroll"></div>
+            </div>
+
+            <div class="section-header">
+              <h2 class="section-title" data-i18n="water_log_title">Журнал воды</h2>
+              <button class="btn btn-sm btn-secondary" onclick="openModal('modal-water-entry')" data-i18n="add_entry_btn">+ Запись</button>
+            </div>
+            <div id="water-log-list" class="list-container"></div>
+          </div>
+
+          <div id="health-sub-sleep" class="sub-view">
+            <div class="card row-between">
+              <div>
+                <span class="muted-text" data-i18n="sleep_norm_label">Норма сна:</span>
+                <div class="stat-hero"><span id="sleep-norm-value">8.0</span> <small data-i18n="hour_short">ч</small></div>
+              </div>
+              <button class="btn btn-secondary" onclick="openModal('modal-sleep-norm')" data-i18n="calc_btn">Рассчитать</button>
+            </div>
+
+            <div class="sleep-metrics-grid" style="margin-bottom:14px;">
+              <div class="metric-pill"><span class="muted-text" data-i18n="sleep_avg">Средний</span><strong id="sleep-avg-value">0.0 h</strong></div>
+              <div class="metric-pill"><span class="muted-text" data-i18n="sleep_debt">Долг сна</span><strong id="sleep-deficit-value">0.0 h</strong></div>
+              <div class="metric-pill"><span class="muted-text" data-i18n="sleep_reg">Регулярность</span><strong id="sleep-reg-value">100%</strong></div>
+              <div class="metric-pill"><span class="muted-text" data-i18n="sleep_qual">Качество</span><strong id="sleep-qual-value">0 / 5</strong></div>
+            </div>
+
+            <div class="card">
+              <h3 class="card-title" data-i18n="bedtime_calc_title">Во сколько лечь, чтобы встать в:</h3>
+              <div class="inline-calc-row">
+                <input type="time" id="wake-time-input" class="input time-input" value="07:00" />
+                <button class="btn btn-primary" onclick="calculateBedtimes()" data-i18n="calc_btn">Посчитать</button>
+              </div>
+              <div id="bedtime-results" class="cycles-grid hidden"></div>
+            </div>
+
+            <div class="card">
+              <h3 class="card-title" style="margin-bottom:10px;" data-i18n="sleep_chart_title">Динамика сна (7 дней)</h3>
+              <div id="sleep-chart" class="chart-scroll"></div>
+            </div>
+
+            <div class="section-header">
+              <h2 class="section-title" data-i18n="sleep_logs_title">Записи сна и фазы</h2>
+              <button class="btn btn-sm btn-secondary" onclick="openModal('modal-sleep-entry')" data-i18n="add_entry_btn">+ Запись</button>
+            </div>
+            <div id="sleep-log-list" class="list-container"></div>
+          </div>
+
+          <div id="health-sub-body" class="sub-view">
+            <div class="section-header">
+              <h2 class="section-title" data-i18n="body_metrics_title">Замеры и прогресс</h2>
+              <button class="btn btn-sm btn-primary" onclick="openModal('modal-body')" data-i18n="add_measure_btn">+ Замер</button>
+            </div>
+            <div id="body-metrics-list" class="list-container"></div>
+          </div>
+        </section>
+
+        <!-- ВКЛАДКА 3: ФИНАНСЫ -->
+        <section id="tab-finance" class="tab-view">
+          <header class="page-header">
+            <h1 class="page-title" data-i18n="nav_finance">Финансы</h1>
+            <button class="btn btn-sm btn-primary" onclick="openModal('modal-tx')" data-i18n="add_tx_btn">+ Операция</button>
+          </header>
+
+          <div class="sub-tabs" id="finance-subtabs">
+            <button class="sub-tab active" data-sub="overview" onclick="switchSubTab('finance', 'overview')" data-i18n="sub_overview">Обзор</button>
+            <button class="sub-tab" data-sub="tx" onclick="switchSubTab('finance', 'tx')" data-i18n="sub_tx">Лента</button>
+            <button class="sub-tab" data-sub="accounts" onclick="switchSubTab('finance', 'accounts')" data-i18n="sub_accounts">Счета и цели</button>
+          </div>
+
+          <div id="finance-sub-overview" class="sub-view active">
+            <div class="card row-between">
+              <div>
+                <span class="muted-text" data-i18n="month_balance_label">Баланс месяца (Доход − Расход)</span>
+                <div class="stat-hero" id="fin-month-balance">0 ₽</div>
+                <div class="item-meta" id="fin-inc-exp-meta"></div>
+              </div>
+              <div id="fin-budget-ring"></div>
+            </div>
+
+            <div class="card">
+              <h3 class="card-title" style="margin-bottom:10px;" data-i18n="fin_chart_title">Динамика за 7 дней и топ-категории</h3>
+              <div id="finance-chart" class="chart-scroll"></div>
+              <div id="fin-top-categories" class="list-container" style="margin-top:12px;"></div>
+            </div>
+          </div>
+
+          <div id="finance-sub-tx" class="sub-view">
+            <div class="card" style="padding:12px;">
+              <div class="two-cols">
+                <input type="text" id="fin-search-input" class="input" placeholder="Поиск..." data-i18n-placeholder="search_placeholder" oninput="renderFinance()" />
+                <select id="fin-filter-cat" class="input" onchange="renderFinance()">
+                  <option value="all" data-i18n="all_cats">Все категории</option>
+                  <option value="Еда" data-i18n="cat_food">Еда</option>
+                  <option value="Транспорт" data-i18n="cat_transport">Транспорт</option>
+                  <option value="Дом" data-i18n="cat_home">Дом / Аренда</option>
+                  <option value="Подписки" data-i18n="cat_subs">Подписки</option>
+                  <option value="Здоровье" data-i18n="cat_health">Здоровье</option>
+                  <option value="Доход" data-i18n="cat_income">Доход</option>
+                  <option value="Накопления" data-i18n="cat_savings">Накопления</option>
+                </select>
+              </div>
+            </div>
+            <div id="fin-tx-list" class="list-container"></div>
+          </div>
+
+          <div id="finance-sub-accounts" class="sub-view">
+            <div class="section-header">
+              <h3 class="section-title" data-i18n="accounts_title">Счета</h3>
+              <button class="btn btn-sm btn-secondary" onclick="openModal('modal-transfer')" data-i18n="transfer_btn">Перевод</button>
+            </div>
+            <div id="fin-accounts-list" class="list-container"></div>
+
+            <div class="section-header" style="margin-top:20px;">
+              <h3 class="section-title" data-i18n="goals_title">Цели-накопления</h3>
+              <button class="btn btn-sm btn-secondary" onclick="openModal('modal-goal')" data-i18n="add_goal_btn">+ Цель</button>
+            </div>
+            <div id="fin-goals-list" class="list-container"></div>
+
+            <div class="section-header" style="margin-top:20px;">
+              <h3 class="section-title" data-i18n="recurring_title">Регулярные платежи</h3>
+              <button class="btn btn-sm btn-secondary" onclick="openModal('modal-recurring')" data-i18n="add_rec_btn">+ Платёж</button>
+            </div>
+            <div id="fin-recurring-list" class="list-container"></div>
+          </div>
+        </section>
+
+        <!-- ВКЛАДКА 4: ОБЗОР И АНАЛИТИКА -->
+        <section id="tab-analytics" class="tab-view">
+          <header class="page-header">
+            <h1 class="page-title" data-i18n="nav_analytics">Обзор</h1>
+            <div class="segmented-control">
+              <button class="seg-btn active" onclick="setAnalyticsPeriod('day', this)" data-i18n="period_day">День</button>
+              <button class="seg-btn" onclick="setAnalyticsPeriod('week', this)" data-i18n="period_week">Неделя</button>
+              <button class="seg-btn" onclick="setAnalyticsPeriod('month', this)" data-i18n="period_month">Месяц</button>
+            </div>
+          </header>
+
+          <div class="summary-grid" id="analytics-kpi-grid"></div>
+
+          <div class="card">
+            <span class="brand-badge">AI INSIGHT</span>
+            <p class="item-title" style="margin-top:8px;" id="analytics-ai-recommendation"></p>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title" style="margin-bottom:10px;" data-i18n="corr_title">Корреляции (Сон ↔ Спорт ↔ Траты)</h3>
+            <div id="analytics-correlations" class="list-container"></div>
+          </div>
+
+          <div class="card">
+            <div class="section-header compact">
+              <h3 class="card-title" data-i18n="retro_title">Ретроспектива недели</h3>
+              <button class="btn btn-sm btn-secondary" onclick="generateRetroQuestions()" data-i18n="new_questions_btn">Новые вопросы</button>
+            </div>
+            <div id="retro-questions-list" class="list-container"></div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title" style="margin-bottom:10px;" data-i18n="year_title">Личный год в цифрах</h3>
+            <div id="year-in-numbers" class="sleep-metrics-grid"></div>
+          </div>
+        </section>
+
+        <!-- ВКЛАДКА 5: НАСТРОЙКИ -->
+        <section id="tab-settings" class="tab-view">
+          <header class="page-header">
+            <h1 class="page-title" data-i18n="nav_settings">Настройки</h1>
+          </header>
+
+          <div class="card settings-group">
+            <label class="field-label" data-i18n="username_label">Имя пользователя</label>
+            <div class="inline-calc-row">
+              <input type="text" id="settings-name-input" class="input" />
+              <button class="btn btn-primary" onclick="saveUserName()" data-i18n="save_btn">Сохранить</button>
+            </div>
+          </div>
+
+          <div class="card settings-group">
+            <div class="setting-row">
+              <div>
+                <div class="strong-text" data-i18n="theme_title">Оформление</div>
+                <div class="muted-text small" data-i18n="theme_sub">Светлая или тёмная тема</div>
+              </div>
+              <div class="segmented-control" id="theme-switcher">
+                <button class="seg-btn active" data-theme-val="light" onclick="setTheme('light')" data-i18n="theme_light">Светлая</button>
+                <button class="seg-btn" data-theme-val="dark" onclick="setTheme('dark')" data-i18n="theme_dark">Тёмная</button>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="setting-row">
+              <div>
+                <div class="strong-text" data-i18n="lang_title">Язык интерфейса</div>
+                <div class="muted-text small" data-i18n="lang_sub">Русский / English</div>
+              </div>
+              <div class="segmented-control" id="lang-switcher">
+                <button class="seg-btn active" data-lang-val="ru" onclick="setLanguage('ru')">RU</button>
+                <button class="seg-btn" data-lang-val="en" onclick="setLanguage('en')">EN</button>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="setting-row">
+              <div>
+                <div class="strong-text" data-i18n="currency_title">Валюта</div>
+                <div class="muted-text small" data-i18n="currency_sub">RUB / USD / EUR</div>
+              </div>
+              <div class="segmented-control" id="currency-switcher">
+                <button class="seg-btn active" data-curr-val="RUB" onclick="setCurrency('RUB')">RUB</button>
+                <button class="seg-btn" data-curr-val="USD" onclick="setCurrency('USD')">USD</button>
+                <button class="seg-btn" data-curr-val="EUR" onclick="setCurrency('EUR')">EUR</button>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="setting-row">
+              <div>
+                <div class="strong-text" data-i18n="coach_title">Подсказки ИИ-коуча</div>
+                <div class="muted-text small" data-i18n="coach_sub">Мягкие напоминания без спама</div>
+              </div>
+              <button class="btn btn-sm btn-secondary" id="coach-toggle-btn" onclick="toggleCoachReminders()"></button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- ОКНО ЧАТА С ИИ-КОУЧЕМ -->
+      <div id="coach-chat-drawer" class="coach-drawer hidden">
+        <div class="coach-drawer-header">
+          <div class="coach-drawer-title">
+            <span class="brand-badge">DEX AI</span>
+            <strong data-i18n="coach_header">ИИ-коуч</strong>
+          </div>
+          <button class="icon-btn" onclick="toggleCoachChat()">✕</button>
+        </div>
+        <div class="coach-chips" id="coach-prompt-chips"></div>
+        <div id="coach-chat-messages" class="coach-messages"></div>
+        <form id="coach-chat-form" class="coach-input-row">
+          <input type="text" id="coach-chat-input" class="input" placeholder="Спроси о дне, воде, сне или бюджете..." data-i18n-placeholder="coach_input_placeholder" autocomplete="off" />
+          <button type="submit" class="btn btn-primary btn-sm">→</button>
+        </form>
+      </div>
+
+      <!-- НАВИГАЦИЯ: НА МОБИЛКЕ СНИЗУ ИКОНКИ, НА ПК ЗАКРЕПЛЁННЫЙ САЙДБАР НА ВСЮ ВЫСОТУ -->
+      <div class="bottom-dock-wrapper">
+        <div class="desktop-brand">DEXAPP</div>
+        <nav class="bottom-nav">
+          <button class="nav-item active" data-tab="calendar" onclick="switchTab('calendar')" aria-label="Calendar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span class="nav-label" data-i18n="nav_calendar">Календарь</span>
+          </button>
+          <button class="nav-item" data-tab="health" onclick="switchTab('health')" aria-label="Health">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <span class="nav-label" data-i18n="nav_health">Здоровье</span>
+          </button>
+          <button class="nav-item" data-tab="finance" onclick="switchTab('finance')" aria-label="Finance">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            <span class="nav-label" data-i18n="nav_finance">Финансы</span>
+          </button>
+          <button class="nav-item" data-tab="analytics" onclick="switchTab('analytics')" aria-label="Analytics">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <span class="nav-label" data-i18n="nav_analytics">Обзор</span>
+          </button>
+          <button class="nav-item" data-tab="settings" onclick="switchTab('settings')" aria-label="Settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span class="nav-label" data-i18n="nav_settings">Настройки</span>
+          </button>
+        </nav>
+
+        <button class="dock-ai-btn" onclick="toggleCoachChat()" aria-label="AI Coach">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="7" width="16" height="12" rx="4"/>
+            <path d="M12 3v4"/>
+            <circle cx="9.5" cy="13" r="1.2" fill="currentColor"/>
+            <circle cx="14.5" cy="13" r="1.2" fill="currentColor"/>
+            <path d="M9.5 16.5h5"/>
+          </svg>
+          <span class="nav-label" data-i18n="coach_header">ИИ-коуч</span>
+        </button>
+
+        <button class="sidebar-user" onclick="switchTab('settings')" aria-label="Profile">
+          <div class="user-avatar" id="sidebar-user-avatar">U</div>
+          <div class="sidebar-user-info">
+            <div class="sidebar-user-name" id="sidebar-user-name">Пользователь</div>
+            <div class="sidebar-user-sub">Dexapp</div>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= МОДАЛЬНЫЕ ОКНА ================= -->
+  <div id="modal-cal-block" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'modal-cal-block')">
+    <div class="modal-window">
+      <h3 class="modal-title" data-i18n="modal_cal_title">Блок расписания</h3>
+      <form id="cal-block-form" class="modal-form">
+        <div class="two-cols">
+          <div>
+            <label class="field-label" data-i18n="start_label">Начало</label>
+            <input type="time" id="cal-start-input" class="input" value="09:00" required />
+          </div>
+          <div>
+            <label class="field-label" data-i18n="plan_mins_label">План (мин)</label>
+            <input type="number" id="cal-plan-mins-input" class="input" value="60" min="10" max="600" required />
+          </div>
+        </div>
+        <label class="field-label" data-i18n="title_label">Название</label>
+        <input type="text" id="cal-title-input" class="input" required />
+        <label class="field-label" data-i18n="category_label">Категория</label>
+        <select id="cal-cat-input" class="input">
+          <option value="work" data-i18n="cat_work">Работа</option>
+          <option value="study" data-i18n="cat_study">Обучение</option>
+          <option value="sport" data-i18n="cat_sport">Спорт</option>
+          <option value="personal" data-i18n="cat_personal">Личное</option>
+        </select>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('modal-cal-block')" data-i18n="cancel_btn">Отмена</button>
+          <button type="submit" class="btn btn-primary" data-i18n="save_btn">Сохранить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-gym-ex" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'modal-gym-ex')">
+    <div class="modal-window">
+      <h3 class="modal-title" data-i18n="modal_gym_title">Упражнение</h3>
+      <form id="gym-ex-form" class="modal-form">
+        <label class="field-label" data-i18n="ex_name_label">Упражнение (из библиотеки или своё)</label>
+        <input type="text" id="gym-ex-name" class="input" list="exercise-library-list" required />
+        <datalist id="exercise-library-list">
+          <option value="Bench Press"></option>
+          <option value="Barbell Squat"></option>
+          <option value="Deadlift"></option>
+          <option value="Pull-ups"></option>
+          <option value="Overhead Press"></option>
+        </datalist>
+        <div class="two-cols">
+          <div><label class="field-label" data-i18n="sets_label">Подходы</label><input type="number" id="gym-ex-sets" class="input" value="4" min="1" /></div>
+          <div><label class="field-label" data-i18n="reps_label">Повторы</label><input type="number" id="gym-ex-reps" class="input" value="10" min="1" /></div>
+        </div>
+        <div class="two-cols">
+          <div><label class="field-label" data-i18n="weight_kg_label">Вес (кг)</label><input type="number" id="gym-ex-weight" class="input" value="60" min="0" step="0.5" /></div>
+          <div><label class="field-label" data-i18n="rpe_label">RPE (1–10)</label><input type="number" id="gym-ex-rpe" class="input" value="8" min="1" max="10" /></div>
+        </div>
+        <label class="field-label" data-i18n="note_tech_label">Техника / заметка</label>
+        <input type="text" id="gym-ex-note" class="input" />
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('modal-gym-ex')" data-i18n="cancel_btn">Отмена</button>
+          <button type="submit" class="btn btn-primary" data-i18n="add_btn">Добавить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-split" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'modal-split')">
+    <div class="modal-window">
+      <h3 class="modal-title" data-i18n="modal_split_title">Шаблоны программ</h3>
+      <div class="list-container">
+        <button class="btn btn-secondary btn-full" onclick="applySplitTemplate('Push / Pull / Legs')">Push / Pull / Legs</button>
+        <button class="btn btn-secondary btn-full" onclick="applySplitTemplate('Full Body')">Full Body</button>
+        <button class="btn btn-secondary btn-full" onclick="applySplitTemplate('Upper / Lower')">Upper / Lower</button>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" onclick="closeModal('modal-split')" data-i18n="done_btn">Готово</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-body" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'modal-body')">
+    <div class="modal-window">
+      <h3 class="modal-title" data-i18n="modal_body_title">Замеры тела</h3>
+      <form id="body-form" class="modal-form">
+        <div class="two-cols">
+          <div><label class="field-label" data-i18n="weight_kg_label">Вес (кг)</label><input type="number" id="body-weight" class="input" step="0.1" value="75" required /></div>
+          <div><label class="field-label" data-i18n="chest_cm_label">Грудь (см)</label><input type="number" id="body-chest" class="input" value="100" /></div>
+        </div>
+        <div class="two-cols">
+          <div><label class="field-label" data-i18n="waist_cm_label">Талия (см)</label><input type="number" id="body-waist" class="input" value="80" /></div>
+          <div><label class="field-label" data-i18n="hips_cm_label">Бёдра (см)</label><input type="number" id="body-hips" class="input" value="96" /></div>
+        </div>
+        <label class="field-label" data-i18n="stage_label">Этап фото прогресса</label>
+        <select id="body-stage" class="input">
+          <option value="Before" data-i18n="stage_before">До (старт)</option>
+          <option value="Progress" data-i18n="stage_progress">Промежуточный</option>
+          <option value="After" data-i18n="stage_after">После</option>
+        </select>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('modal-body')" data-i18n="cancel_btn">Отмена</button>
+          <button type="submit" class="btn btn-primary" data-i18n="save_btn">Сохранить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-water-norm" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'modal-water-norm')">
+    <div class="modal-window">
+      <h3 class="modal-title" data-i18n="modal_water_norm_title">Расчёт нормы воды</h3>
+      <form id="water-norm-form" class="modal-form">
+        <label class="field-label" data-i18n="weight_kg_label">Вес (кг)</label>
+        <input type="number" id="water-weight-input" class="input" value="70" min="30" max="250" required />
+        <label class="field-label" data-i18n="activity_label">Активность</label>
+        <select id="water-activity-input" class="input">
+          <option value="1.0" data-i18n="low">Низкая</option>
+          <option value="1.1" selected data-i18n="medium">Средняя</option>
+          <option value="1.2" data-i18n="high">Высокая</option>
+        </select>
+        <label class="field-label" data-i18n="climate_label">Климат</label>
+        <select id="water-climate-input" class="input">
+          <option value="1.0" selected data-i18n="temperate">Умеренный</option>
+          <option value="1.1" data-i18n="hot">Жаркий</option>
+        </select>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('modal-water-norm')" data-i18n="cancel_btn">Отмена</button>
+          <button type="submit" class="btn btn-primary" data-i18n="apply_btn">Применить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-water-entry" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'modal-water-entry')">
+    <div class="modal-window">
+      <h3 class="modal-title" data-i18n="modal_water_entry_title">Запись воды</h3>
+      <form id="water-entry-form" class="modal-form">
+        <label class="field-label" data-i18n="volume_ml_label">Объём (мл)</label>
+        <input type="number" id="water-amount-input" class="input" value="250" min="10" step="10" required />
+        <label class="field-label" data-i18n="time_label">Время</label>
+        <input type="time" id="water-time-input" class="input" required />
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('modal-water-entry')" data-i18n="cancel_btn">Отмена</button>
+          <button type="submit" class="btn btn-primary" data-i18n="save_btn">Сохранить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-sleep-norm" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'modal-sleep-norm')">
+    <div class="modal-window">
+      <h3 class="modal-title" data-i18n="modal_sleep_norm_title">Расчёт нормы сна</h3>
+      <form id="sleep-norm-form" class="modal-form">
+        <label class="field-label" data-i18n="age_label">Возраст (лет)</label>
+        <input type="number" id="sleep-age-input" class="input" value="25" min="10" max="110" required />
+        <label class="field-label" data-i18n="activity_label">Активность</label>
+        <select id="sleep-activity-input" class="input">
+          <option value="0" data-i18n="low">Низкая</option>
+          <option value="1" selected data-i18n="medium">Средняя</option>
+          <option value="2" data-i18n="high">Высокая</option>
+        </select>
+        <label class="field-label" data-i18n="stress_label">Стресс</label>
+        <select id="sleep-stress-input" class="input">
+          <option value="0" data-i18n="low">Низкий</option>
+          <option value="1" selected data-i18n="medium">Средний</option>
+          <option value="2" data-i18n="high">Высокий</option>
+        </select>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('modal-sleep-norm')" data-i18n="cancel_btn">Отмена</button>
+          <button type="submit" class="btn btn-primary" data-i18n="apply_btn">Применить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-sleep-entry" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'modal-sleep-entry')">
+    <div class="modal-window">
+      <h3 class="modal-title" data-i18n="modal_sleep_entry_title">Запись сна</h3>
+      <form id="sleep-entry-form" class="modal-form">
+        <div class="two-cols">
+          <div><label class="field-label" data-i18n="bed_time_label">Отбой</label><input type="time" id="sleep-start-input" class="input" value="23:30" required /></div>
+          <div><label class="field-label" data-i18n="wake_time_label">Подъём</label><input type="time" id="sleep-end-input" class="input" value="07:30" required /></div>
+        </div>
+        <div class="two-cols">
+          <div>
+            <label class="field-label" data-i18n="quality_label">Качество (1–5)</label>
+            <select id="sleep-quality-input" class="input">
+              <option value="5">5</option>
+              <option value="4" selected>4</option>
+              <option value="3">3</option>
+              <option value="2">2</option>
+              <option value="1">1</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" data-i18n="deep_pct_label">Глубокая фаза (%)</label>
+            <input type="number" id="sleep-deep-input" class="input" value="22" min="0" max="100" />
+          </div>
+        </div>
+        <label class="field-label" data-i18n="factors_label">Факторы (кофеин, стресс, экран)</label>
+        <input type="text" id="sleep-note-input" class="input" />
+        <input type="date" id="sleep-date-input" class="input" required />
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('modal-sleep-entry')" data-i18n="cancel_btn">Отмена</button>
+          <button type="submit" class="btn btn-primary" data-i18n="save_btn">Сохранить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-tx" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'modal-tx')">
+    <div class="modal-window">
+      <h3 class="modal-title" data-i18n="modal_tx_title">Быстрый ввод операции</h3>
+      <form id="tx-form" class="modal-form">
+        <div class="two-cols">
+          <div>
+            <label class="field-label" data-i18n="type_label">Тип</label>
+            <select id="tx-type" class="input">
+              <option value="expense" data-i18n="expense">Расход</option>
+              <option value="income" data-i18n="income">Доход</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" data-i18n="amount_label">Сумма</label>
+            <input type="number" id="tx-amount" class="input" min="0.01" step="any" value="1500" required />
+          </div>
+        </div>
+        <div class="two-cols">
+          <div>
+            <label class="field-label" data-i18n="category_label">Категория</label>
+            <select id="tx-cat" class="input">
+              <option value="Еда" data-i18n="cat_food">Еда</option>
+              <option value="Транспорт" data-i18n="cat_transport">Транспорт</option>
+              <option value="Дом" data-i18n="cat_home">Дом / Аренда</option>
+              <option value="Подписки" data-i18n="cat_subs">Подписки</option>
+              <option value="Здоровье" data-i18n="cat_health">Здоровье</option>
+              <option value="Доход" data-i18n="cat_income">Доход</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" data-i18n="account_label">Счёт</label>
+            <select id="tx-account" class="input"></select>
+          </div>
+        </div>
+        <label class="field-label" data-i18n="comment_label">Комментарий / Чек</label>
+        <input type="text" id="tx-note" class="input" />
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('modal-tx')" data-i18n="cancel_btn">Отмена</button>
+          <button type="submit" class="btn btn-primary" data-i18n="save_btn">Сохранить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-transfer" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'modal-transfer')">
+    <div class="modal-window">
+      <h3 class="modal-title" data-i18n="modal_transfer_title">Перевод между счетами</h3>
+      <form id="transfer-form" class="modal-form">
+        <div class="two-cols">
+          <div>
+            <label class="field-label" data-i18n="from_label">Откуда</label>
+            <select id="tr-from" class="input"></select>
+          </div>
+          <div>
+            <label class="field-label" data-i18n="to_label">Куда</label>
+            <select id="tr-to" class="input"></select>
+          </div>
+        </div>
+        <label class="field-label" data-i18n="amount_label">Сумма</label>
+        <input type="number" id="tr-amount" class="input" min="0.01" step="any" required />
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('modal-transfer')" data-i18n="cancel_btn">Отмена</button>
+          <button type="submit" class="btn btn-primary" data-i18n="transfer_action_btn">Перевести</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-goal" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'modal-goal')">
+    <div class="modal-window">
+      <h3 class="modal-title" data-i18n="modal_goal_title">Цель-накопление</h3>
+      <form id="goal-form" class="modal-form">
+        <label class="field-label" data-i18n="goal_name_label">Название (Подушка / Отпуск)</label>
+        <input type="text" id="goal-name" class="input" required />
+        <label class="field-label" data-i18n="target_label">Целевая сумма</label>
+        <input type="number" id="goal-target" class="input" min="1" step="any" value="100000" required />
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('modal-goal')" data-i18n="cancel_btn">Отмена</button>
+          <button type="submit" class="btn btn-primary" data-i18n="create_btn">Создать</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-recurring" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'modal-recurring')">
+    <div class="modal-window">
+      <h3 class="modal-title" data-i18n="modal_rec_title">Регулярный платёж</h3>
+      <form id="recurring-form" class="modal-form">
+        <label class="field-label" data-i18n="rec_name_label">Название (Аренда / Подписка)</label>
+        <input type="text" id="rec-name" class="input" required />
+        <div class="two-cols">
+          <div><label class="field-label" data-i18n="amount_label">Сумма</label><input type="number" id="rec-amount" class="input" min="0.01" step="any" required /></div>
+          <div><label class="field-label" data-i18n="day_of_month_label">День месяца</label><input type="number" id="rec-day" class="input" min="1" max="31" value="10" required /></div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeModal('modal-recurring')" data-i18n="cancel_btn">Отмена</button>
+          <button type="submit" class="btn btn-primary" data-i18n="add_btn">Добавить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/ai-coach.js"></script>
+  <script src="js/calendar.js"></script>
+  <script src="js/health.js"></script>
+  <script src="js/finance.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

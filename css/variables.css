@@ -1,0 +1,33 @@
+:root {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Светлая тема без серых обводок и теней */
+  --bg-main: #EEF2F7;
+  --bg-gradient-start: #FFFFFF;
+  --bg-gradient-end: #DCE3EC;
+  --bg-surface: rgba(255, 255, 255, 0.78);
+  --bg-surface-elevated: rgba(226, 232, 240, 0.7);
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --text-primary: #111317;
+  --lang-active-bg: #09090B;
+  --text-secondary: #2C3035;
+  --text-muted: #5C626B;
+  --accent-btn-hover: #2C3035;
+  --accent-btn-text: #FFFFFF;
+}
+
+[data-theme="dark"] {
+  /* Тёмная тема без серых обводок и теней */
+  --bg-main: #06070A;
+  --bg-gradient-start: #181C26;
+  --bg-gradient-end: #06070A;
+  --bg-surface: rgba(18, 20, 27, 0.76);
+  --bg-surface-elevated: rgba(32, 36, 48, 0.72);
+  --glass-bg: rgba(20, 22, 30, 0.72);
+  --text-primary: #FFFFFF;
+  --lang-active-bg: #FFFFFF;
+  --text-secondary: #D4D6DC;
+  --text-muted: #9A9FA8;
+  --accent-btn-hover: #E3E6EA;
+  --accent-btn-text: #09090B;
+}
